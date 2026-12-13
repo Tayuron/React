@@ -1,37 +1,26 @@
 /// <reference types="cypress" />
-// ***********************************************
-// This example commands.ts shows you how to
-// create various custom commands and overwrite
-// existing commands.
-//
-// For more comprehensive examples of custom
-// commands please read more here:
-// https://on.cypress.io/custom-commands
-// ***********************************************
-//
-//
-// -- This is a parent command --
-// Cypress.Commands.add('login', (email, password) => { ... })
-//
-//
-// -- This is a child command --
-// Cypress.Commands.add('drag', { prevSubject: 'element'}, (subject, options) => { ... })
-//
-//
-// -- This is a dual command --
-// Cypress.Commands.add('dismiss', { prevSubject: 'optional'}, (subject, options) => { ... })
-//
-//
-// -- This will overwrite an existing command --
-// Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
-//
-// declare global {
-//   namespace Cypress {
-//     interface Chainable {
-//       login(email: string, password: string): Chainable<void>
-//       drag(subject: string, options?: Partial<TypeOptions>): Chainable<Element>
-//       dismiss(subject: string, options?: Partial<TypeOptions>): Chainable<Element>
-//       visit(originalFn: CommandOriginalFn, url: string, options: Partial<VisitOptions>): Chainable<Element>
-//     }
-//   }
-// }
+import { USER } from './utils';
+
+// Реєстрація через UI. Результат кешується через cy.session, тож у наступних тестах
+// користувач вже «залогінений» без повторного проходження форми.
+Cypress.Commands.add('registerUser', (user = USER) => {
+  cy.session(['user', user.email], () => {
+    cy.visit('/register');
+    cy.get('#name').type(user.name);
+    cy.get('#email').type(user.email);
+    cy.get('#password').type(user.password);
+    cy.get('#confirm').type(user.password);
+    cy.get('input[name="terms"]').check();
+    cy.contains('button', 'Зареєструватися').click();
+    cy.location('pathname').should('eq', '/cabinet');
+  });
+});
+
+// Додає збірку з каталогу в кошик за назвою картки.
+Cypress.Commands.add('addBuildToCart', (name) => {
+  cy.visit('/catalog');
+  cy.contains('article', name).contains('button', 'У кошик').click();
+});
+
+// Лічильник у шапці (посилання «Кошик»).
+Cypress.Commands.add('cartCount', () => cy.get('a[aria-label="Кошик"] span'));

@@ -14,7 +14,8 @@
     "test:unit": "cypress run --component",
     "test:e2e": "start-server-and-test dev http://localhost:5173 \"cypress run --e2e\"",
     "cy:open": "cypress open",
-    "prepare": "husky"
+    "prepare": "husky",
+    "server": "node server/index.js"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx}": [
@@ -26,6 +27,8 @@
     ]
   },
   "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router-dom": "^7.18.4"

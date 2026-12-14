@@ -1,4 +1,4 @@
-import { productImage } from './images';
+import { productImage } from './images.js';
 const KINDS = {
   Процесори: 'cpu',
   Відеокарти: 'gpu',

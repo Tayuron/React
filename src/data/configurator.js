@@ -1,4 +1,4 @@
-import { productImage } from './images';
+import { productImage } from './images.js';
 
 // Рядок: [назва, ціна, бренд, опис, специфікація для перевірки сумісності]
 const mk = (cat, rows) =>

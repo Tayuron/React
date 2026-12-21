@@ -147,4 +147,5 @@ app.post('/api/orders', auth, (req, res) => {
   res.status(201).json(order);
 });
 
-app.listen(3001, () => console.log('API: http://localhost:3001/api'));
+const PORT = process.env.PORT ?? 3001;
+app.listen(PORT, () => console.log(`API: http://localhost:${PORT}/api`));

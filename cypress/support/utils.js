@@ -5,7 +5,9 @@ export const priceRe = (n) =>
 
 export const USER = {
   name: 'Тарас Шевченко',
-  email: 'taras@example.com',
+  get email() {
+    return `taras.${globalThis.__testStamp}@example.com`;
+  },
   password: 'Passw0rd!123',
 };
 
